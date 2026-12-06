@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Медиа-центр Лаборатории</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="bg-overlay"></div>
+
+    <main class="dashboard">
+        <header class="main-header">
+            <h1>Лабораторный медиа-центр</h1>
+            <p>Плеер</p>
+        </header>
+
+        <!-- =Блок 1: Медиаплеер= -->
+        <section class="card widget">
+            <h2>1)Воспроизведение аудио/ видео</h2>
+            <div class="media-container">
+                <div class="video-box">
+                    <video id="mainVideo" src="assets/brain.mp4" loop playsinline></video>
+                    <div class="custom-controls">
+                        <button id="videoPlayBtn">Запуск / Пауза</button>
+                        <button id="videoMuteBtn">Звук вкл/выкл</button>
+                        <input type="range" id="videoVolume" min="0" max="1" step="0.05" value="1">
+                    </div>
+                </div>
+
+                <div class="audio-box">
+                    <h3>Аудио: Final-Gates.mp3</h3>
+                    <audio id="mainAudio" src="assets/Final-Gates.mp3" preload="metadata"></audio>
+                    <div class="custom-controls">
+                        <button id="audioPlayBtn">Воспроизвести</button>
+                        <button id="audioStopBtn">Стоп</button>
+                        <input type="range" id="audioVolume" min="0" max="1" step="0.05" value="0.8">
+                        <span id="audioTime">00:00 / 02:57</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- =Блок 2: Анимация типа двд плеер= -->
+        <section class="card widget">
+            <h2>2)Canvas Анимация (типа как на DVD-плеере)</h2>
+            <div class="canvas-controls">
+                <label>Настроить скорость: <input type="range" id="animSpeed" min="1" max="10" value="3"></label>
+                <button id="animToggleBtn">Пауза / Запуск</button>
+            </div>
+            <canvas id="dvdCanvas" width="500" height="250"></canvas>
+        </section>
+
+        <!-- =Блок 3) Редактор изображений и рисование= -->
+        <section class="card widget full-width">
+            <h2>3)Доска и фильтры (сепия)</h2>
+            <div class="toolbar">
+                <div class="tool-group">
+                    <label>Загрузка: <input type="file" id="imageLoader" accept="image/*"></label>
+                </div>
+                <div class="tool-group">
+                    <label>Цвет кисти: <input type="color" id="brushColor" value="#4a3728"></label>
+                    <label>Размер: <input type="range" id="brushSize" min="1" max="50" value="5"></label>
+                </div>
+                <div class="tool-group">
+                    <label>Сепия: <input type="range" id="filterSepia" min="0" max="100" value="0"></label>
+                    <label>Яркость: <input type="range" id="filterBrightness" min="0" max="200" value="100"></label>
+                    <label>Инверсия: <input type="range" id="filterInvert" min="0" max="100" value="0"></label>
+                </div>
+                <div class="tool-group">
+                    <button id="clearCanvasBtn">Очистить</button>
+                    <button id="saveCanvasBtn" class="btn-accent">Сохранить PNG</button>
+                </div>
+            </div>
+            <div class="canvas-wrapper">
+                <canvas id="editorCanvas" width="800" height="450"></canvas>
+            </div>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
